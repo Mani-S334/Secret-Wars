@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Avengers: Secret Wars — Official Marvel Comic Countdown</title>
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Authentic Comic & Cinematic Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Bebas+Neue&family=JetBrains+Mono:wght@600;700;800&family=Oswald:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       MARVEL THEME DESIGN TOKENS
+       ========================================================================== */
+    :root,
+    [data-theme="marvel"] {
+      --bg-base: #0b090c;
+      --accent-primary: #e62429;
+      --accent-secondary: #facc15;
+      --accent-tertiary: #ffffff;
+      --panel-tint: rgba(230, 36, 41, 0.22);
+      --vignette-color: rgba(10, 6, 8, 0.88);
+      --card-bg: rgba(16, 14, 18, 0.9);
+      --card-border: #09090b;
+      --card-outline: rgba(230, 36, 41, 0.65);
+      --card-shadow: 6px 6px 0px #000000;
+      --card-hover-shadow: 8px 8px 0px #e62429;
+      --caption-bg: #facc15;
+      --caption-text: #09090b;
+      --title-from: #ffffff;
+      --title-mid: #f3f4f6;
+      --title-to: #ef4444;
+      --badge-bg: #e62429;
+      --badge-text: #ffffff;
+      --halftone-color: rgba(230, 36, 41, 0.16);
+    }
+
+    [data-theme="doom"] {
+      --bg-base: #050a08;
+      --accent-primary: #10b981;
+      --accent-secondary: #94a3b8;
+      --accent-tertiary: #a7f3d0;
+      --panel-tint: rgba(16, 185, 129, 0.24);
+      --vignette-color: rgba(4, 10, 8, 0.9);
+      --card-bg: rgba(11, 18, 15, 0.92);
+      --card-border: #040706;
+      --card-outline: rgba(16, 185, 129, 0.7);
+      --card-shadow: 6px 6px 0px #000000;
+      --card-hover-shadow: 8px 8px 0px #10b981;
+      --caption-bg: #d1fae5;
+      --caption-text: #064e3b;
+      --title-from: #f8fafc;
+      --title-mid: #cbd5e1;
+      --title-to: #10b981;
+      --badge-bg: #059669;
+      --badge-text: #ffffff;
+      --halftone-color: rgba(16, 185, 129, 0.18);
+    }
+
+    [data-theme="spider"] {
+      --bg-base: #070b18;
+      --accent-primary: #ef4444;
+      --accent-secondary: #3b82f6;
+      --accent-tertiary: #fca5a5;
+      --panel-tint: rgba(29, 78, 216, 0.28);
+      --vignette-color: rgba(7, 11, 24, 0.89);
+      --card-bg: rgba(12, 18, 36, 0.92);
+      --card-border: #050811;
+      --card-outline: rgba(239, 68, 68, 0.72);
+      --card-shadow: 6px 6px 0px #000000;
+      --card-hover-shadow: 8px 8px 0px #ef4444;
+      --caption-bg: #ef4444;
+      --caption-text: #ffffff;
+      --title-from: #ffffff;
+      --title-mid: #93c5fd;
+      --title-to: #ef4444;
+      --badge-bg: #dc2626;
+      --badge-text: #ffffff;
+      --halftone-color: rgba(59, 130, 246, 0.2);
+    }
+
+    [data-theme="xmen"] {
+      --bg-base: #070b14;
+      --accent-primary: #facc15;
+      --accent-secondary: #2563eb;
+      --accent-tertiary: #fef08a;
+      --panel-tint: rgba(37, 99, 235, 0.26);
+      --vignette-color: rgba(7, 11, 20, 0.89);
+      --card-bg: rgba(13, 19, 34, 0.92);
+      --card-border: #05080f;
+      --card-outline: rgba(250, 204, 21, 0.75);
+      --card-shadow: 6px 6px 0px #000000;
+      --card-hover-shadow: 8px 8px 0px #facc15;
+      --caption-bg: #facc15;
+      --caption-text: #09090b;
+      --title-from: #fef9c3;
+      --title-mid: #facc15;
+      --title-to: #3b82f6;
+      --badge-bg: #2563eb;
+      --badge-text: #facc15;
+      --halftone-color: rgba(250, 204, 21, 0.16);
+    }
+
+    /* ==========================================================================
+       BASE & TYPOGRAPHY
+       ========================================================================== */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background-color: var(--bg-base);
+      color: #f8fafc;
+      font-family: 'Oswald', system-ui, sans-serif;
+      overflow-x: hidden;
+      transition: background-color 0.5s ease;
+    }
+
+    .font-comic-title {
+      font-family: 'Anton', sans-serif;
+    }
+
+    .font-comic-head {
+      font-family: 'Bebas Neue', sans-serif;
+    }
+
+    .font-mono-digits {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* ==========================================================================
+       MARVEL COMIC PANEL FLIPBOOK BACKGROUND
+       ========================================================================== */
+    .comic-bg-wrapper {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      overflow: hidden;
+      pointer-events: none;
+      background: var(--bg-base);
+    }
+
+    .comic-grid {
+      position: absolute;
+      inset: -12%;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      grid-auto-rows: minmax(180px, 1fr);
+      gap: 10px;
+      padding: 10px;
+      transform: rotate(-4deg) scale(1.06);
+      background: #050507;
+    }
+
+    @media (max-width: 768px) {
+      .comic-grid {
+        grid-template-columns: repeat(3, 1fr);
+        inset: -8%;
+      }
+    }
+
+    .comic-bg-panel {
+      position: relative;
+      overflow: hidden;
+      border: 3px solid #050507;
+      background: #14141a;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      filter: grayscale(0.65) brightness(0.42) contrast(1.15);
+      transition: filter 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s ease, box-shadow 0.6s ease;
+    }
+
+    /* Authentic Ben-Day Halftone Overlay on every comic panel */
+    .comic-bg-panel::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.45) 1.25px, transparent 1.25px);
+      background-size: 6px 6px;
+      pointer-events: none;
+    }
+
+    /* Marvel Intro Flipbook Active Lit Panel */
+    .comic-bg-panel.panel-lit {
+      filter: grayscale(0) saturate(1.3) brightness(0.95) contrast(1.12);
+      transform: scale(1.03);
+      z-index: 2;
+      box-shadow: 0 0 32px var(--accent-primary);
+    }
+
+    .comic-bg-panel svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Themed Tint + Dark Radial Vignette for Crisp Foreground Legibility */
+    .comic-vignette {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 72% 62% at 50% 45%, rgba(6, 6, 10, 0.58) 0%, var(--vignette-color) 75%, rgba(4, 4, 7, 0.97) 100%),
+        linear-gradient(180deg, var(--panel-tint) 0%, transparent 45%, var(--panel-tint) 100%);
+      transition: background 0.6s ease;
+    }
+
+    /* ==========================================================================
+       COMIC BOOK UI COMPONENTS
+       ========================================================================== */
+    .comic-panel-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      outline: 1.5px solid var(--card-outline);
+      outline-offset: -4px;
+      box-shadow: var(--card-shadow);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease, outline-color 0.35s ease;
+    }
+
+    /* Corner Halftone Shading inside Countdown Cards */
+    .comic-panel-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(var(--halftone-color) 1.4px, transparent 1.4px);
+      background-size: 7px 7px;
+      mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.85) 0%, transparent 55%);
+      -webkit-mask-image: linear-gradient(135deg, rgba(0, 0, 0, 0.85) 0%, transparent 55%);
+      pointer-events: none;
+    }
+
+    /* Metallic Top Sheen */
+    .comic-panel-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+      pointer-events: none;
+    }
+
+    .countdown-card:hover {
+      transform: translate(-2px, -4px);
+      box-shadow: var(--card-hover-shadow);
+    }
+
+    /* Classic Marvel Red Studio/Saga Badge */
+    .marvel-studio-badge {
+      background-color: var(--badge-bg);
+      color: var(--badge-text);
+      border: 2.5px solid #000000;
+      box-shadow: 4px 4px 0px #000000;
+      letter-spacing: 0.18em;
+      transition: background-color 0.4s ease, color 0.4s ease;
+    }
+
+    /* Dramatic Metallic + Comic-Inked Hero Title */
+    .marvel-hero-title {
+      background: linear-gradient(180deg, var(--title-from) 0%, var(--title-mid) 54%, var(--title-to) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      -webkit-text-stroke: 1.5px rgba(0, 0, 0, 0.85);
+      filter: drop-shadow(4px 5px 0px #000000) drop-shadow(0 0 24px rgba(0, 0, 0, 0.75));
+    }
+
+    /* Classic Yellow Comic Narration Caption Box */
+    .comic-caption-box {
+      background-color: var(--caption-bg);
+      color: var(--caption-text);
+      border: 2.5px solid #000000;
+      box-shadow: 4px 4px 0px #000000;
+      transition: background-color 0.35s ease, color 0.35s ease, transform 0.25s ease;
+    }
+
+    /* Vintage Top-Left Marvel Comic Corner Box */
+    .comic-corner-box {
+      background: #ffffff;
+      color: #09090b;
+      border: 3px solid #000000;
+      box-shadow: 5px 5px 0px #000000;
+    }
+
+    /* Digit Tick Pop */
+    @keyframes digitPop {
+      0% { transform: scale(0.94) translateY(-2px); opacity: 0.6; }
+      100% { transform: scale(1) translateY(0); opacity: 1; }
+    }
+    .digit-pop {
+      animation: digitPop 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Character Energy Burst Flash */
+    @keyframes comicBurst {
+      0% { opacity: 0; transform: scale(0.5) rotate(-8deg); }
+      25% { opacity: 1; transform: scale(1.1) rotate(3deg); }
+      100% { opacity: 0; transform: scale(1.35) rotate(6deg); }
+    }
+    .burst-active {
+      animation: comicBurst 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Progress Bar Shimmer */
+    @keyframes barShimmer {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(220%); }
+    }
+    .saga-fill {
+      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
+      position: relative;
+      overflow: hidden;
+    }
+    .saga-fill::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      width: 40%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+      animation: barShimmer 2.4s infinite linear;
+    }
+
+    /* Poster Mode Transitions */
+    body.poster-mode .poster-hide {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      max-height: 0;
+      margin: 0 !important;
+      padding: 0 !important;
+      overflow: hidden;
+    }
+    .poster-hide {
+      transition: opacity 0.4s ease, transform 0.4s ease, max-height 0.4s ease;
+    }
+    #exitPosterBtn {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(-10px);
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+    body.poster-mode #exitPosterBtn {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body data-theme="marvel" class="antialiased selection:bg-red-600 selection:text-white">
+
+  <!-- ========================================================================
+       FULL-BLEED MARVEL COMIC PANEL FLIPBOOK BACKGROUND
+       ======================================================================== -->
+  <div class="comic-bg-wrapper" aria-hidden="true">
+    <div id="comicGrid" class="comic-grid">
+      <!-- 12 Custom Inline SVG Marvel Character & Emblem Panels populated via JS -->
+    </div>
+  </div>
+  <div class="comic-vignette" aria-hidden="true"></div>
+
+  <!-- Comic Action Energy Burst Overlay (Triggered on Roster Click) -->
+  <div id="energyBurst" class="fixed inset-0 z-50 pointer-events-none flex items-center justify-center opacity-0">
+    <div id="energyBurstText" class="font-comic-title text-5xl sm:text-7xl tracking-wider uppercase px-6 py-2 border-4 border-black shadow-[6px_6px_0_#000]" style="background: var(--accent-secondary); color: #000;">
+      ASSEMBLE!
+    </div>
+  </div>
+
+  <!-- Vintage Top-Left Marvel Comic Corner Box -->
+  <aside class="fixed top-3 left-3 sm:top-5 sm:left-5 z-30 comic-corner-box w-20 sm:w-24 select-none transition-transform hover:scale-105" aria-label="Comic Issue Corner Box">
+    <div class="bg-black text-white text-center py-0.5 font-comic-head text-[11px] sm:text-xs tracking-widest">
+      ISSUE #2027
+    </div>
+    <div class="flex items-center justify-between px-1.5 py-0.5 text-[9px] sm:text-[10px] font-bold border-b-2 border-black bg-yellow-400 text-black">
+      <span>DEC 17</span>
+      <span>MCU</span>
+    </div>
+    <div id="cornerEmblem" class="h-14 sm:h-16 flex items-center justify-center p-1 bg-neutral-900">
+      <!-- Active Character SVG Emblem -->
+    </div>
+    <div class="bg-red-600 text-white text-center py-0.5 font-comic-head text-[10px] tracking-[0.2em]">
+      MARVEL
+    </div>
+  </aside>
+
+  <!-- Exit Poster Mode Button -->
+  <button
+    id="exitPosterBtn"
+    type="button"
+    class="fixed top-4 right-4 z-50 comic-panel-card px-4 py-2 text-xs font-comic-head tracking-[0.2em] uppercase flex items-center gap-2 hover:bg-red-600 transition-colors cursor-pointer"
+    aria-label="Exit Poster Mode"
+  >
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+    </svg>
+    <span>Exit Poster Mode</span>
+  </button>
+
+  <!-- ========================================================================
+       MAIN COUNTDOWN CONTENT
+       ======================================================================== -->
+  <main class="relative z-10 min-h-screen flex flex-col items-center justify-center px-4 sm:px-6 lg:px-8 pt-24 sm:pt-12 pb-28 sm:pb-32">
+    <div class="w-full max-w-5xl mx-auto flex flex-col items-center">
+
+      <!-- Iconic Marvel Red Studio / Saga Badge -->
+      <div class="marvel-studio-badge px-4 sm:px-5 py-1 sm:py-1.5 font-comic-head text-xs sm:text-sm md:text-base uppercase mb-4 sm:mb-5">
+        MULTIVERSE SAGA &bull; PHASE SIX FINALE
+      </div>
+
+      <!-- Hero Title -->
+      <header class="text-center mb-5 sm:mb-7">
+        <p class="font-comic-head text-lg sm:text-2xl tracking-[0.45em] uppercase text-white/90 pl-[0.45em] drop-shadow-[2px_2px_0_#000]">
+          AVENGERS
+        </p>
+        <h1 class="marvel-hero-title font-comic-title text-5xl sm:text-7xl md:text-8xl tracking-[0.06em] uppercase leading-none">
+          SECRET WARS
+        </h1>
+
+        <!-- Classic Yellow Comic Narration Caption Box -->
+        <div class="mt-4 sm:mt-5 inline-block max-w-2xl">
+          <div id="captionBox" class="comic-caption-box px-4 sm:px-6 py-2 text-xs sm:text-sm md:text-base font-bold uppercase tracking-wider italic">
+            "MEANWHILE, ACROSS THE FRACTURED MULTIVERSE... ALL WORLDS COLLIDE ON BATTLEWORLD!"
+          </div>
+        </div>
+      </header>
+
+      <!-- Release Reached Banner (Hidden until target time hits zero) -->
+      <div id="releasedBanner" class="hidden w-full max-w-2xl comic-panel-card p-6 text-center mb-6">
+        <h2 class="font-comic-title text-3xl sm:text-4xl tracking-wider uppercase" style="color: var(--accent-secondary);">
+          NOW PLAYING IN THEATERS!
+        </h2>
+        <p class="mt-1 text-sm sm:text-base text-white/80 uppercase tracking-wider">
+          Avengers: Secret Wars has arrived on the big screen.
+        </p>
+      </div>
+
+      <!-- 4 Comic-Panel Countdown Cards -->
+      <section aria-label="Countdown Timer" class="w-full grid grid-cols-2 md:grid-cols-4 gap-3.5 sm:gap-5 mb-6 sm:mb-7">
+        <!-- DAYS -->
+        <div class="comic-panel-card countdown-card p-4 sm:p-6 flex flex-col items-center justify-between">
+          <span class="font-comic-head text-sm sm:text-base tracking-[0.25em] uppercase text-white/75">Days</span>
+          <div id="valDays" class="font-mono-digits text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none my-2 drop-shadow-[3px_3px_0_#000]">
+            000
+          </div>
+          <div class="w-full h-2 bg-black/70 border border-white/15 mt-3 overflow-hidden">
+            <div id="barDays" class="h-full transition-all duration-700" style="width: 100%; background: var(--accent-primary);"></div>
+          </div>
+        </div>
+
+        <!-- HOURS -->
+        <div class="comic-panel-card countdown-card p-4 sm:p-6 flex flex-col items-center justify-between">
+          <span class="font-comic-head text-sm sm:text-base tracking-[0.25em] uppercase text-white/75">Hours</span>
+          <div id="valHours" class="font-mono-digits text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none my-2 drop-shadow-[3px_3px_0_#000]">
+            00
+          </div>
+          <div class="w-full h-2 bg-black/70 border border-white/15 mt-3 overflow-hidden">
+            <div id="barHours" class="h-full transition-all duration-700" style="width: 50%; background: var(--accent-primary);"></div>
+          </div>
+        </div>
+
+        <!-- MINUTES -->
+        <div class="comic-panel-card countdown-card p-4 sm:p-6 flex flex-col items-center justify-between">
+          <span class="font-comic-head text-sm sm:text-base tracking-[0.25em] uppercase text-white/75">Minutes</span>
+          <div id="valMinutes" class="font-mono-digits text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none my-2 drop-shadow-[3px_3px_0_#000]">
+            00
+          </div>
+          <div class="w-full h-2 bg-black/70 border border-white/15 mt-3 overflow-hidden">
+            <div id="barMinutes" class="h-full transition-all duration-700" style="width: 50%; background: var(--accent-secondary);"></div>
+          </div>
+        </div>
+
+        <!-- SECONDS -->
+        <div class="comic-panel-card countdown-card p-4 sm:p-6 flex flex-col items-center justify-between">
+          <span class="font-comic-head text-sm sm:text-base tracking-[0.25em] uppercase text-white/75">Seconds</span>
+          <div id="valSeconds" class="font-mono-digits text-5xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight leading-none my-2 drop-shadow-[3px_3px_0_#000]" style="color: var(--accent-secondary);">
+            00
+          </div>
+          <div class="w-full h-2 bg-black/70 border border-white/15 mt-3 overflow-hidden">
+            <div id="barSeconds" class="h-full transition-all duration-300" style="width: 50%; background: var(--accent-secondary);"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Battleworld Roster Interactive Character Badge Strip -->
+      <section aria-label="Battleworld Roster" class="poster-hide w-full comic-panel-card p-3.5 sm:p-4 mb-6">
+        <div class="flex items-center justify-between mb-2.5 px-1">
+          <span class="font-comic-head text-sm sm:text-base tracking-[0.22em] uppercase" style="color: var(--accent-secondary);">
+            Battleworld Roster &bull; Tap A Hero / Villain
+          </span>
+          <span id="activeHeroName" class="font-comic-head text-xs sm:text-sm tracking-[0.2em] uppercase text-white/75">
+            Active: Marvel Multiverse
+          </span>
+        </div>
+        <div id="rosterStrip" class="grid grid-cols-4 sm:grid-cols-8 gap-2">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </section>
+
+      <!-- Live Stats Strip -->
+      <section aria-label="Countdown Telemetry" class="poster-hide w-full grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mb-6">
+        <div class="comic-panel-card px-4 py-3 flex flex-col">
+          <span class="font-comic-head text-xs tracking-[0.22em] uppercase text-white/65">Weeks Remaining</span>
+          <span id="statWeeks" class="font-mono-digits text-xl sm:text-2xl font-bold mt-0.5">--</span>
+        </div>
+        <div class="comic-panel-card px-4 py-3 flex flex-col">
+          <span class="font-comic-head text-xs tracking-[0.22em] uppercase text-white/65">Total Hours Left</span>
+          <span id="statHours" class="font-mono-digits text-xl sm:text-2xl font-bold mt-0.5">--</span>
+        </div>
+        <div class="comic-panel-card px-4 py-3 flex flex-col">
+          <span class="font-comic-head text-xs tracking-[0.22em] uppercase text-white/65">Weekends Left</span>
+          <span id="statWeekends" class="font-mono-digits text-xl sm:text-2xl font-bold mt-0.5">--</span>
+        </div>
+        <div class="comic-panel-card px-4 py-3 flex flex-col">
+          <span class="font-comic-head text-xs tracking-[0.22em] uppercase text-white/65">Target Showtime</span>
+          <span id="statTarget" class="font-mono-digits text-sm sm:text-base font-bold mt-1.5 truncate" style="color: var(--accent-secondary);">12:00 AM IST</span>
+        </div>
+      </section>
+
+      <!-- Road to Battleworld: 364-Day Saga Progress Bar -->
+      <section aria-label="Road to Battleworld Progress" class="poster-hide w-full comic-panel-card p-4 sm:p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <h2 class="font-comic-head text-base sm:text-lg tracking-[0.22em] uppercase">
+              Road To Battleworld (364-Day Saga Bridge)
+            </h2>
+            <p class="text-xs text-white/65 uppercase tracking-wider">
+              Avengers: Doomsday (Dec 18, 2026) &rarr; Avengers: Secret Wars (Dec 17, 2027)
+            </p>
+          </div>
+          <div class="text-right">
+            <span id="progressPct" class="font-mono-digits text-xl sm:text-2xl font-extrabold" style="color: var(--accent-secondary);">0.00%</span>
+            <p id="progressDaysDetail" class="text-[11px] uppercase tracking-wider text-white/70">
+              0 Days Elapsed &bull; 364 Remaining
+            </p>
+          </div>
+        </div>
+
+        <!-- Progress Track & Milestone Nodes -->
+        <div class="relative pt-3 pb-6">
+          <div class="w-full h-3 bg-black/80 border-2 border-black overflow-hidden">
+            <div id="sagaProgressFill" class="saga-fill h-full transition-all duration-700" style="width: 1%;"></div>
+          </div>
+          <div id="milestoneContainer" class="absolute inset-x-0 top-3 h-3 pointer-events-none"></div>
+        </div>
+
+        <div id="milestoneReadout" class="flex flex-wrap items-center justify-between gap-2 text-xs pt-2 border-t border-white/10 text-white/75 uppercase tracking-wider">
+          <span>Hover or tap any milestone node to inspect timeline dates.</span>
+          <span id="nextMilestoneTag" class="font-comic-head text-sm tracking-[0.18em]" style="color: var(--accent-secondary);"></span>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ========================================================================
+       FLOATING MARVEL CONTROL BAR
+       ======================================================================== -->
+  <nav aria-label="Theme and Countdown Controls" class="poster-hide fixed bottom-3 sm:bottom-5 left-1/2 -translate-x-1/2 z-40 w-[95%] max-w-4xl">
+    <div class="comic-panel-card px-3 py-2.5 sm:px-4 sm:py-2.5 flex flex-wrap items-center justify-between gap-2.5">
+
+      <!-- 4 Marvel Faction Themes -->
+      <div class="flex items-center gap-1.5 sm:gap-2" role="group" aria-label="Select Marvel Theme">
+        <button data-theme-btn="marvel" type="button" class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-comic-head tracking-[0.16em] uppercase border-2 border-transparent hover:bg-white/10 transition-all cursor-pointer" title="Marvel Classic">
+          <span class="w-2.5 h-2.5 bg-red-600 border border-black"></span>
+          <span class="hidden md:inline">Marvel Classic</span>
+        </button>
+        <button data-theme-btn="doom" type="button" class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-comic-head tracking-[0.16em] uppercase border-2 border-transparent hover:bg-white/10 transition-all cursor-pointer" title="Doctor Doom">
+          <span class="w-2.5 h-2.5 bg-emerald-500 border border-black"></span>
+          <span class="hidden md:inline">Doctor Doom</span>
+        </button>
+        <button data-theme-btn="spider" type="button" class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-comic-head tracking-[0.16em] uppercase border-2 border-transparent hover:bg-white/10 transition-all cursor-pointer" title="Spider-Verse">
+          <span class="w-2.5 h-2.5 bg-gradient-to-tr from-blue-600 to-red-500 border border-black"></span>
+          <span class="hidden md:inline">Spider-Verse</span>
+        </button>
+        <button data-theme-btn="xmen" type="button" class="theme-btn flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-comic-head tracking-[0.16em] uppercase border-2 border-transparent hover:bg-white/10 transition-all cursor-pointer" title="X-Men / Wolverine">
+          <span class="w-2.5 h-2.5 bg-yellow-400 border border-black"></span>
+          <span class="hidden md:inline">X-Men</span>
+        </button>
+      </div>
+
+      <!-- Timezone, Showtime, Motion Toggle & Poster Mode -->
+      <div class="flex items-center gap-2 ml-auto sm:ml-0">
+        <select id="tzSelect" aria-label="Select Timezone" class="bg-black/75 hover:bg-black border-2 border-white/25 px-2.5 py-1 text-xs font-comic-head tracking-[0.16em] uppercase text-white focus:outline-none cursor-pointer">
+          <option value="IST">IST (UTC+5:30)</option>
+          <option value="EST">EST (UTC-5)</option>
+          <option value="PST">PST (UTC-8)</option>
+          <option value="UTC">UTC (GMT)</option>
+        </select>
+
+        <button id="openShowtimeBtn" type="button" class="px-2.5 py-1 bg-black/75 hover:bg-white/15 border-2 border-white/25 text-xs font-comic-head tracking-[0.16em] uppercase flex items-center gap-1.5 transition-colors cursor-pointer" title="Set Custom Showtime">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z" />
+          </svg>
+          <span class="hidden sm:inline">Showtime</span>
+        </button>
+
+        <button id="toggleAnimBtn" type="button" class="p-1.5 bg-black/75 hover:bg-white/15 border-2 border-white/25 transition-colors cursor-pointer" title="Toggle Flipbook Background Animation" aria-label="Toggle Background Animation">
+          <svg id="animIconOn" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
+          </svg>
+          <svg id="animIconOff" class="w-4 h-4 hidden opacity-45" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M18.364 18.364A9 9 0 005.636 5.636m12.728 12.728A9 9 0 015.636 5.636m12.728 12.728L5.636 5.636" />
+          </svg>
+        </button>
+
+        <button id="enterPosterBtn" type="button" class="p-1.5 bg-black/75 hover:bg-white/15 border-2 border-white/25 transition-colors cursor-pointer" title="Poster Mode" aria-label="Enter Poster Mode">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========================================================================
+       CUSTOM SHOWTIME MODAL
+       ======================================================================== -->
+  <div id="showtimeModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="comic-panel-card w-full max-w-md p-6 relative">
+      <div class="flex items-center justify-between mb-3">
+        <h3 class="font-comic-title text-2xl tracking-wider uppercase">First-Day Showtime</h3>
+        <button id="closeShowtimeBtn" type="button" class="p-1 hover:bg-white/10 transition-colors cursor-pointer" aria-label="Close modal">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-white/75 uppercase tracking-wider mb-4">
+        Set your exact theater showtime for <strong class="text-white">December 17, 2027</strong> (<span id="modalTzLabel">IST</span>).
+      </p>
+
+      <div class="grid grid-cols-3 gap-2 mb-4">
+        <button type="button" data-preset-time="00:00" class="preset-time-btn py-2 px-2 bg-black/70 hover:bg-white/15 border-2 border-white/20 text-xs font-comic-head tracking-[0.16em] uppercase cursor-pointer">
+          Midnight
+        </button>
+        <button type="button" data-preset-time="07:00" class="preset-time-btn py-2 px-2 bg-black/70 hover:bg-white/15 border-2 border-white/20 text-xs font-comic-head tracking-[0.16em] uppercase cursor-pointer">
+          7:00 AM FDFS
+        </button>
+        <button type="button" data-preset-time="09:00" class="preset-time-btn py-2 px-2 bg-black/70 hover:bg-white/15 border-2 border-white/20 text-xs font-comic-head tracking-[0.16em] uppercase cursor-pointer">
+          9:00 AM IMAX
+        </button>
+      </div>
+
+      <label for="customTimeInput" class="block font-comic-head text-xs tracking-[0.2em] uppercase text-white/75 mb-1.5">
+        Exact Local Showtime (HH:MM)
+      </label>
+      <input
+        id="customTimeInput"
+        type="time"
+        value="00:00"
+        class="w-full bg-black/80 border-2 border-white/30 px-4 py-2.5 text-lg font-mono-digits font-bold text-white focus:outline-none focus:border-yellow-400 mb-5"
+      />
+
+      <div class="flex items-center justify-end gap-3">
+        <button id="resetShowtimeBtn" type="button" class="px-4 py-2 bg-black/70 hover:bg-white/10 border-2 border-white/25 text-xs font-comic-head tracking-[0.18em] uppercase cursor-pointer">
+          Reset Midnight
+        </button>
+        <button id="saveShowtimeBtn" type="button" class="px-5 py-2 text-xs font-comic-head tracking-[0.2em] uppercase text-black font-bold border-2 border-black shadow-[3px_3px_0_#000] cursor-pointer" style="background: var(--accent-secondary);">
+          Apply Showtime
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC & CUSTOM INLINE SVG MARVEL ARTWORK
+       ======================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* ----------------------------------------------------------------------
+         CUSTOM INLINE SVG MARVEL CHARACTERS & EMBLEMS (12 Comic Panels)
+         ---------------------------------------------------------------------- */
+      const MARVEL_SVGS = {
+        doom: `
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#064e3b"/>
+            <path d="M0 200 L40 20 Q100 -10 160 20 L200 200 Z" fill="#047857" stroke="#000" stroke-width="5"/>
+            <path d="M48 42 Q100 18 152 42 L144 162 Q100 192 56 162 Z" fill="#94a3b8" stroke="#000" stroke-width="5"/>
+            <path d="M56 48 L100 32 L144 48 L138 156 L100 180 L62 156 Z" fill="#cbd5e1" stroke="#000" stroke-width="3"/>
+            <!-- Glowing Emerald Eyes -->
+            <polygon points="64,86 92,94 68,104" fill="#10b981" stroke="#000" stroke-width="3"/>
+            <polygon points="136,86 108,94 132,104" fill="#10b981" stroke="#000" stroke-width="3"/>
+            <!-- Riveted Mouth Grille -->
+            <rect x="74" y="126" width="52" height="24" rx="4" fill="#334155" stroke="#000" stroke-width="3"/>
+            <line x1="86" y1="126" x2="86" y2="150" stroke="#000" stroke-width="3"/>
+            <line x1="100" y1="126" x2="100" y2="150" stroke="#000" stroke-width="3"/>
+            <line x1="114" y1="126" x2="114" y2="150" stroke="#000" stroke-width="3"/>
+            <circle cx="64" cy="126" r="3.5" fill="#475569" stroke="#000" stroke-width="2"/>
+            <circle cx="136" cy="126" r="3.5" fill="#475569" stroke="#000" stroke-width="2"/>
+          </svg>`,
+
+        spiderman: `
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#1d4ed8"/>
+            <path d="M100 18 C148 18 164 68 158 118 C152 162 126 184 100 186 C74 184 48 162 42 118 C36 68 52 18 100 18 Z" fill="#dc2626" stroke="#000" stroke-width="5"/>
+            <!-- Web Lines -->
+            <g stroke="#000" stroke-width="2.2" fill="none">
+              <line x1="100" y1="18" x2="100" y2="186"/>
+              <line x1="42" y1="100" x2="158" y2="100"/>
+              <line x1="56" y1="42" x2="144" y2="158"/>
+              <line x1="144" y1="42" x2="56" y2="158"/>
+              <ellipse cx="100" cy="100" rx="28" ry="36"/>
+              <ellipse cx="100" cy="100" rx="50" ry="64"/>
+            </g>
+            <!-- Expressive Spider Eyes -->
+            <path d="M54 88 Q74 72 94 102 Q72 118 54 88 Z" fill="#ffffff" stroke="#000" stroke-width="6"/>
+            <path d="M146 88 Q126 72 106 102 Q128 118 146 88 Z" fill="#ffffff" stroke="#000" stroke-width="6"/>
+          </svg>`,
+
+        wolverine: `
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#2563eb"/>
+            <!-- Yellow Cowl Base -->
+            <ellipse cx="100" cy="108" rx="54" ry="66" fill="#facc15" stroke="#000" stroke-width="5"/>
+            <!-- Classic Winged Black Mask -->
+            <path d="M46 98 L18 28 L76 74 L92 106 L52 116 Z" fill="#09090b" stroke="#000" stroke-width="4"/>
+            <path d="M154 98 L182 28 L124 74 L108 106 L148 116 Z" fill="#09090b" stroke="#000" stroke-width="4"/>
+            <!-- White Comic Eyes -->
+            <polygon points="62,92 86,100 66,106" fill="#ffffff"/>
+            <polygon points="138,92 114,100 134,106" fill="#ffffff"/>
+            <!-- Adamantium Claw Slashes -->
+            <path d="M22 178 L178 24" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+            <path d="M36 188 L190 36" stroke="#f8fafc" stroke-width="6" stroke-linecap="round"/>
+            <path d="M10 166 L164 14" stroke="#cbd5e1" stroke-width="5" stroke-linecap="round"/>
+          </svg>`,
+
+        ironman: `
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#7f1d1d"/>
+            <path d="M52 36 Q100 12 148 36 L158 124 L126 178 L74 178 L42 124 Z" fill="#dc2626" stroke="#000" stroke-width="5"/>
+            <!-- Gold Faceplate -->
+            <path d="M64 46 L84 46 L90 64 L110 64 L116 46 L136 46 L142 122 L120 166 L80 166 L58 122 Z" fill="#facc15" stroke="#000" stroke-width="4"/>
+            <!-- Glowing Cyan Eyes -->
+            <polygon points="66,94 94,98 90,108 68,104" fill="#38bdf8" stroke="#000" stroke-width="3"/>
+            <polygon points="134,94 106,98 110,108 132,104" fill="#38bdf8" stroke="#000" stroke-width="3"/>
+            <!-- Jaw Line -->
+            <path d="M76 144 L124 144" stroke="#000" stroke-width="4"/>
+          </svg>`,
+
+        cap: `
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#1e3a8a"/>
+            <circle cx="100" cy="100" r="82" fill="#dc2626" stroke="#000" stroke-width="5"/>
+            <circle cx="100" cy="100" r="62" fill="#f8fafc" stroke="#000" stroke-width="4"/>
+            <circle cx="100" cy="100" r="44" fill="#dc2626" stroke="#000" stroke-width="4"/>
+            <circle cx="100" cy="100" r="28" fill="#1d4ed8" stroke="#000" stroke-width="4"/>
+            <polygon points="100,74 107,92 126,92 111,103 116,121 100,110 84,121 89,103 74,92 93,92" fill="#ffffff" stroke="#000" stroke-width="2.5"/>
+          </svg>`,
+
+        thor: `
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#0f172a"/>
+            <!-- Crackling Lightning -->
+            <polyline points="20,25 65,65 45,80 95,125" fill="none" stroke="#38bdf8" stroke-width="5"/>
+            <polyline points="180,30 135,75 155,90 115,135" fill="none" stroke="#7dd3fc" stroke-width="5"/>
+            <!-- Mjolnir Handle -->
+            <rect x="92" y="102" width="16" height="76" rx="4" fill="#78350f" stroke="#000" stroke-width="4"/>
+            <!-- Mjolnir Uru Head -->
+            <polygon points="48,46 152,46 164,62 164,96 152,110 48,110 36,96 36,62" fill="#94a3b8" stroke="#000" stroke-width="5"/>
+            <rect x="64" y="60" width="72" height="36" fill="#cbd5e1" stroke="#000" stroke-width="3"/>
+          </svg>`,
+
+        wanda: `
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#450a0a"/>
+            <!-- Chaos Hex Rings -->
+            <circle cx="100" cy="100" r="76" fill="none" stroke="#ef4444" stroke-width="4" stroke-dasharray="10 6"/>
+            <circle cx="100" cy="100" r="56" fill="none" stroke="#f87171" stroke-width="3"/>
+            <!-- Scarlet Witch Tiara -->
+            <path d="M36 132 L54 46 L86 98 L100 66 L114 98 L146 46 L164 132 L134 116 L100 138 L66 116 Z" fill="#dc2626" stroke="#000" stroke-width="5"/>
+          </svg>`,
+
+        deadpool: `
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#18181b"/>
+            <!-- Crossed Katanas -->
+            <line x1="22" y1="24" x2="178" y2="176" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+            <line x1="178" y1="24" x2="22" y2="176" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+            <!-- Red Mask -->
+            <circle cx="100" cy="100" r="60" fill="#dc2626" stroke="#000" stroke-width="5"/>
+            <path d="M56 70 Q86 64 92 104 Q76 132 52 114 Z" fill="#09090b"/>
+            <path d="M144 70 Q114 64 108 104 Q124 132 148 114 Z" fill="#09090b"/>
+            <polygon points="64,94 84,102 68,108" fill="#ffffff"/>
+            <polygon points="136,92 116,100 132,108" fill="#ffffff"/>
+          </svg>`,
+
+        f4: `
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#0284c7"/>
+            <circle cx="100" cy="100" r="76" fill="#ffffff" stroke="#000" stroke-width="6"/>
+            <circle cx="100" cy="100" r="62" fill="#0369a1" stroke="#000" stroke-width="4"/>
+            <path d="M112 52 L64 114 L112 114 L112 148 L132 148 L132 114 L144 114 L144 96 L132 96 L132 52 Z M112 76 L112 96 L88 96 Z" fill="#ffffff" stroke="#000" stroke-width="3.5"/>
+          </svg>`,
+
+        loki: `
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#064e3b"/>
+            <!-- Multiverse Yggdrasil Branches -->
+            <path d="M100 185 L100 110 M100 140 L50 70 M100 140 L150 70 M100 110 L75 35 M100 110 L125 35" stroke="#34d399" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <!-- Golden Horned Crown -->
+            <path d="M40 130 C24 70 46 28 74 20 C60 56 64 96 84 118 L116 118 C136 96 140 56 126 20 C154 28 176 70 160 130 L132 148 L68 148 Z" fill="#facc15" stroke="#000" stroke-width="5"/>
+          </svg>`,
+
+        avengers: `
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#991b1b"/>
+            <circle cx="100" cy="100" r="72" fill="none" stroke="#ffffff" stroke-width="10"/>
+            <path d="M106 24 L46 172 L72 172 L96 110 L118 110 L118 134 L144 102 L118 70 L118 90 L104 90 L118 54 L126 172 L150 172 L126 24 Z" fill="#f8fafc" stroke="#000" stroke-width="4"/>
+          </svg>`,
+
+        incursion: `
+          <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+            <rect width="200" height="200" fill="#3b0764"/>
+            <circle cx="72" cy="108" r="52" fill="#2563eb" stroke="#000" stroke-width="5"/>
+            <circle cx="128" cy="92" r="52" fill="#dc2626" stroke="#000" stroke-width="5"/>
+            <polygon points="100,26 112,86 160,100 112,114 100,174 88,114 40,100 88,86" fill="#facc15" stroke="#000" stroke-width="4"/>
+          </svg>`
+      };
+
+      /* ----------------------------------------------------------------------
+         THEMES & BATTLEWORLD ROSTER DATA
+         ---------------------------------------------------------------------- */
+      const THEMES = {
+        marvel: {
+          name: "Marvel Classic",
+          quote: '"MEANWHILE, ACROSS THE FRACTURED MULTIVERSE... ALL WORLDS COLLIDE ON BATTLEWORLD!"',
+          emblem: "avengers"
+        },
+        doom: {
+          name: "Doctor Doom",
+          quote: '"I WAS A GOD, VALERIA. I FOUND IT... BENEATH ME. ALL BOW TO DOOM!"',
+          emblem: "doom"
+        },
+        spider: {
+          name: "Spider-Verse",
+          quote: '"WITH GREAT POWER COMES THE RESPONSIBILITY TO SAVE EVERY SINGLE UNIVERSE!"',
+          emblem: "spiderman"
+        },
+        xmen: {
+          name: "X-Men / Wolverine",
+          quote: '"LET\'S GO, BUB. BATTLEWORLD IS ABOUT TO FIND OUT WHAT ADAMANTIUM FEELS LIKE!"',
+          emblem: "wolverine"
+        }
+      };
+
+      const ROSTER = [
+        { id: "doom", name: "Dr. Doom", burst: "DOOM REIGNS!", quote: '"ALL THAT REMAINS OF THE MULTIVERSE IS BATTLEWORLD—AND I AM ITS EMPEROR!"', theme: "doom" },
+        { id: "spiderman", name: "Spider-Man", burst: "THWIP!", quote: '"MY SPIDER-SENSE IS OFF THE CHARTS... TWO EARTHS ARE COLLIDING RIGHT ABOVE US!"', theme: "spider" },
+        { id: "wolverine", name: "Wolverine", burst: "SNIKT!", quote: '"I\'M THE BEST THERE IS AT WHAT I DO—AND BATTLEWORLD NEEDS A LITTLE CLEANING UP."', theme: "xmen" },
+        { id: "ironman", name: "Iron Man", burst: "REPULSOR!", quote: '"IF WE CAN\'T PROTECT THE MULTIVERSE, YOU CAN BE DAMN SURE WE\'LL AVENGE IT."', theme: "marvel" },
+        { id: "cap", name: "Capt. America", burst: "ASSEMBLE!", quote: '"NO MATTER HOW MANY REALITIES FALL... AVENGERS, ASSEMBLE!"', theme: "marvel" },
+        { id: "thor", name: "Thor", burst: "KRAKOOM!", quote: '"BY ODIN\'S BEARD, LET THE THUNDER OF ASGARD SHATTER THIS FALSE WORLD!"', theme: "marvel" },
+        { id: "wanda", name: "Scarlet Witch", burst: "CHAOS HEX!", quote: '"REALITY IS FRAGILE. ONE WHISPER, AND EVERY TIMELINE REWRITES ITSELF."', theme: "marvel" },
+        { id: "f4", name: "Fantastic 4", burst: "FLAME ON!", quote: '"REED, WE\'VE CHARTED THE NEGATIVE ZONE—NOW IT\'S TIME TO REBUILD CREATION!"', theme: "marvel" }
+      ];
+
+      const TIMEZONES = {
+        IST: { label: "IST", offset: "+05:30" },
+        EST: { label: "EST", offset: "-05:00" },
+        PST: { label: "PST", offset: "-08:00" },
+        UTC: { label: "UTC", offset: "+00:00" }
+      };
+
+      const DOOMSDAY_UTC_MS = Date.parse("2026-12-18T00:00:00+05:30");
+      const SECRET_WARS_BASE_UTC_MS = Date.parse("2027-12-17T00:00:00+05:30");
+      const TOTAL_SAGA_MS = SECRET_WARS_BASE_UTC_MS - DOOMSDAY_UTC_MS;
+
+      const MILESTONES = [
+        { label: "Doomsday Premiere", dateStr: "Dec 18, 2026", ms: DOOMSDAY_UTC_MS },
+        { label: "250 Days Left", dateStr: "Apr 11, 2027", ms: SECRET_WARS_BASE_UTC_MS - 250 * 86400000 },
+        { label: "100 Days Left", dateStr: "Sep 8, 2027", ms: SECRET_WARS_BASE_UTC_MS - 100 * 86400000 },
+        { label: "Final Month", dateStr: "Nov 17, 2027", ms: SECRET_WARS_BASE_UTC_MS - 30 * 86400000 },
+        { label: "Secret Wars", dateStr: "Dec 17, 2027", ms: SECRET_WARS_BASE_UTC_MS }
+      ];
+
+      /* ----------------------------------------------------------------------
+         STATE
+         ---------------------------------------------------------------------- */
+      const state = {
+        theme: "marvel",
+        timezone: "IST",
+        showtime: "00:00",
+        animationsEnabled: true,
+        posterMode: false
+      };
+
+      function loadState() {
+        try {
+          const t = localStorage.getItem("sw_marvel_theme");
+          if (t && THEMES[t]) state.theme = t;
+          const tz = localStorage.getItem("sw_marvel_tz");
+          if (tz && TIMEZONES[tz]) state.timezone = tz;
+          const st = localStorage.getItem("sw_marvel_showtime");
+          if (st && /^\d{2}:\d{2}$/.test(st)) state.showtime = st;
+          const an = localStorage.getItem("sw_marvel_anim");
+          if (an !== null) state.animationsEnabled = an === "true";
+        } catch (e) {}
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem("sw_marvel_theme", state.theme);
+          localStorage.setItem("sw_marvel_tz", state.timezone);
+          localStorage.setItem("sw_marvel_showtime", state.showtime);
+          localStorage.setItem("sw_marvel_anim", String(state.animationsEnabled));
+        } catch (e) {}
+      }
+
+      /* ----------------------------------------------------------------------
+         DOM REFERENCES
+         ---------------------------------------------------------------------- */
+      const els = {
+        body: document.body,
+        comicGrid: document.getElementById("comicGrid"),
+        cornerEmblem: document.getElementById("cornerEmblem"),
+        captionBox: document.getElementById("captionBox"),
+        energyBurst: document.getElementById("energyBurst"),
+        energyBurstText: document.getElementById("energyBurstText"),
+        releasedBanner: document.getElementById("releasedBanner"),
+        valDays: document.getElementById("valDays"),
+        valHours: document.getElementById("valHours"),
+        valMinutes: document.getElementById("valMinutes"),
+        valSeconds: document.getElementById("valSeconds"),
+        barDays: document.getElementById("barDays"),
+        barHours: document.getElementById("barHours"),
+        barMinutes: document.getElementById("barMinutes"),
+        barSeconds: document.getElementById("barSeconds"),
+        rosterStrip: document.getElementById("rosterStrip"),
+        activeHeroName: document.getElementById("activeHeroName"),
+        statWeeks: document.getElementById("statWeeks"),
+        statHours: document.getElementById("statHours"),
+        statWeekends: document.getElementById("statWeekends"),
+        statTarget: document.getElementById("statTarget"),
+        progressPct: document.getElementById("progressPct"),
+        progressDaysDetail: document.getElementById("progressDaysDetail"),
+        sagaProgressFill: document.getElementById("sagaProgressFill"),
+        milestoneContainer: document.getElementById("milestoneContainer"),
+        milestoneReadout: document.getElementById("milestoneReadout"),
+        nextMilestoneTag: document.getElementById("nextMilestoneTag"),
+        tzSelect: document.getElementById("tzSelect"),
+        themeBtns: document.querySelectorAll("[data-theme-btn]"),
+        openShowtimeBtn: document.getElementById("openShowtimeBtn"),
+        closeShowtimeBtn: document.getElementById("closeShowtimeBtn"),
+        showtimeModal: document.getElementById("showtimeModal"),
+        modalTzLabel: document.getElementById("modalTzLabel"),
+        customTimeInput: document.getElementById("customTimeInput"),
+        saveShowtimeBtn: document.getElementById("saveShowtimeBtn"),
+        resetShowtimeBtn: document.getElementById("resetShowtimeBtn"),
+        presetBtns: document.querySelectorAll("[data-preset-time]"),
+        toggleAnimBtn: document.getElementById("toggleAnimBtn"),
+        animIconOn: document.getElementById("animIconOn"),
+        animIconOff: document.getElementById("animIconOff"),
+        enterPosterBtn: document.getElementById("enterPosterBtn"),
+        exitPosterBtn: document.getElementById("exitPosterBtn")
+      };
+
+      /* ----------------------------------------------------------------------
+         BUILD COMIC FLIPBOOK BACKGROUND & ROSTER STRIP
+         ---------------------------------------------------------------------- */
+      const panelOrder = [
+        "doom", "spiderman", "wolverine", "ironman",
+        "cap", "thor", "wanda", "deadpool",
+        "f4", "loki", "avengers", "incursion"
+      ];
+      let bgPanelNodes = [];
+
+      function buildComicBackground() {
+        els.comicGrid.innerHTML = "";
+        bgPanelNodes = [];
+        panelOrder.forEach((key) => {
+          const div = document.createElement("div");
+          div.className = "comic-bg-panel";
+          div.dataset.char = key;
+          div.innerHTML = MARVEL_SVGS[key];
+          els.comicGrid.appendChild(div);
+          bgPanelNodes.push(div);
+        });
+      }
+
+      function highlightBgPanel(charKey) {
+        const panel = bgPanelNodes.find((n) => n.dataset.char === charKey);
+        if (!panel) return;
+        panel.classList.add("panel-lit");
+        setTimeout(() => panel.classList.remove("panel-lit"), 1600);
+      }
+
+      // Periodic "Marvel Studios Intro" Flipbook Shimmer
+      function startFlipbookShimmer() {
+        setInterval(() => {
+          if (!state.animationsEnabled || bgPanelNodes.length === 0) return;
+          const idx1 = Math.floor(Math.random() * bgPanelNodes.length);
+          const idx2 = (idx1 + 5) % bgPanelNodes.length;
+          bgPanelNodes[idx1].classList.add("panel-lit");
+          setTimeout(() => bgPanelNodes[idx1].classList.remove("panel-lit"), 1400);
+          setTimeout(() => {
+            if (!state.animationsEnabled) return;
+            bgPanelNodes[idx2].classList.add("panel-lit");
+            setTimeout(() => bgPanelNodes[idx2].classList.remove("panel-lit"), 1200);
+          }, 450);
+        }, 1800);
+      }
+
+      function triggerEnergyBurst(text) {
+        els.energyBurstText.textContent = text;
+        els.energyBurst.classList.remove("burst-active");
+        void els.energyBurst.offsetWidth;
+        els.energyBurst.classList.add("burst-active");
+      }
+
+      function buildRosterStrip() {
+        els.rosterStrip.innerHTML = "";
+        ROSTER.forEach((hero) => {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.dataset.heroId = hero.id;
+          btn.className = "roster-btn flex flex-col items-center p-1.5 bg-black/65 hover:bg-white/15 border-2 border-white/15 transition-all cursor-pointer";
+          btn.innerHTML = `
+            <div class="w-9 h-9 sm:w-10 sm:h-10 overflow-hidden border border-black mb-1">${MARVEL_SVGS[hero.id]}</div>
+            <span class="font-comic-head text-[10px] sm:text-xs tracking-wider uppercase truncate w-full text-center">${hero.name}</span>
+          `;
+          btn.addEventListener("click", () => {
+            els.captionBox.textContent = hero.quote;
+            els.cornerEmblem.innerHTML = MARVEL_SVGS[hero.id];
+            els.activeHeroName.textContent = `Active: ${hero.name}`;
+            highlightBgPanel(hero.id);
+            triggerEnergyBurst(hero.burst);
+
+            document.querySelectorAll(".roster-btn").forEach((b) => {
+              const active = b.dataset.heroId === hero.id;
+              b.classList.toggle("border-yellow-400", active);
+              b.classList.toggle("bg-white/20", active);
+              b.classList.toggle("border-white/15", !active);
+            });
+          });
+          els.rosterStrip.appendChild(btn);
+        });
+      }
+
+      /* ----------------------------------------------------------------------
+         THEME & UI HELPERS
+         ---------------------------------------------------------------------- */
+      function applyTheme(themeKey) {
+        if (!THEMES[themeKey]) return;
+        state.theme = themeKey;
+        els.body.setAttribute("data-theme", themeKey);
+        els.captionBox.textContent = THEMES[themeKey].quote;
+        els.cornerEmblem.innerHTML = MARVEL_SVGS[THEMES[themeKey].emblem];
+        els.activeHeroName.textContent = `Active: ${THEMES[themeKey].name}`;
+
+        els.themeBtns.forEach((btn) => {
+          const isActive = btn.getAttribute("data-theme-btn") === themeKey;
+          btn.classList.toggle("bg-white/20", isActive);
+          btn.classList.toggle("border-white/50", isActive);
+          btn.classList.toggle("border-transparent", !isActive);
+        });
+
+        highlightBgPanel(THEMES[themeKey].emblem);
+        saveState();
+      }
+
+      function applyAnimationToggle() {
+        els.animIconOn.classList.toggle("hidden", !state.animationsEnabled);
+        els.animIconOff.classList.toggle("hidden", state.animationsEnabled);
+        if (!state.animationsEnabled) {
+          bgPanelNodes.forEach((n) => n.classList.remove("panel-lit"));
+        }
+        saveState();
+      }
+
+      function formatShowtimeDisplay(hhmm, tz) {
+        const [hStr, mStr] = hhmm.split(":");
+        const h = parseInt(hStr, 10);
+        const suffix = h >= 12 ? "PM" : "AM";
+        const h12 = h % 12 === 0 ? 12 : h % 12;
+        return `${h12}:${mStr} ${suffix} ${tz}`;
+      }
+
+      function getTargetTimestamp() {
+        const offset = TIMEZONES[state.timezone].offset;
+        return Date.parse(`2027-12-17T${state.showtime}:00${offset}`);
+      }
+
+      /* ----------------------------------------------------------------------
+         COUNTDOWN & SAGA PROGRESS ENGINE
+         ---------------------------------------------------------------------- */
+      let prevVals = { d: "", h: "", m: "", s: "" };
+
+      function updateDigit(el, val, key) {
+        if (prevVals[key] !== val) {
+          el.textContent = val;
+          el.classList.remove("digit-pop");
+          void el.offsetWidth;
+          el.classList.add("digit-pop");
+          prevVals[key] = val;
+        }
+      }
+
+      function renderMilestones(nowMs) {
+        els.milestoneContainer.innerHTML = "";
+        let nextUpcoming = null;
+
+        MILESTONES.forEach((m) => {
+          const pct = Math.max(0, Math.min(100, ((m.ms - DOOMSDAY_UTC_MS) / TOTAL_SAGA_MS) * 100));
+          const reached = nowMs >= m.ms;
+          if (!reached && !nextUpcoming) nextUpcoming = m;
+
+          const dot = document.createElement("button");
+          dot.type = "button";
+          dot.className = "pointer-events-auto absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-4 h-4 border-2 border-black transition-transform hover:scale-125 cursor-pointer";
+          dot.style.left = `${pct}%`;
+          dot.style.backgroundColor = reached ? "var(--accent-secondary)" : "#1f2937";
+          dot.setAttribute("aria-label", `${m.label} (${m.dateStr})`);
+
+          const showInfo = () => {
+            const status = reached ? "COMPLETED" : "UPCOMING";
+            els.milestoneReadout.firstElementChild.innerHTML =
+              `<strong class="text-white">${m.label}</strong> &bull; ${m.dateStr} <span class="opacity-70">(${status})</span>`;
+          };
+
+          dot.addEventListener("mouseenter", showInfo);
+          dot.addEventListener("focus", showInfo);
+          dot.addEventListener("click", showInfo);
+          els.milestoneContainer.appendChild(dot);
+        });
+
+        if (nextUpcoming) {
+          const daysToNext = Math.ceil((nextUpcoming.ms - nowMs) / 86400000);
+          els.nextMilestoneTag.textContent = `NEXT: ${nextUpcoming.label} (${daysToNext}D)`;
+        } else {
+          els.nextMilestoneTag.textContent = "ALL MILESTONES REACHED";
+        }
+      }
+
+      function tickCountdown() {
+        const nowMs = Date.now();
+        const targetMs = getTargetTimestamp();
+        const diffMs = Math.max(0, targetMs - nowMs);
+
+        els.releasedBanner.classList.toggle("hidden", diffMs > 0);
+
+        const totalSec = Math.floor(diffMs / 1000);
+        const days = Math.floor(totalSec / 86400);
+        const hours = Math.floor((totalSec % 86400) / 3600);
+        const minutes = Math.floor((totalSec % 3600) / 60);
+        const seconds = totalSec % 60;
+
+        updateDigit(els.valDays, String(days).padStart(3, "0"), "d");
+        updateDigit(els.valHours, String(hours).padStart(2, "0"), "h");
+        updateDigit(els.valMinutes, String(minutes).padStart(2, "0"), "m");
+        updateDigit(els.valSeconds, String(seconds).padStart(2, "0"), "s");
+
+        els.barDays.style.width = `${Math.min(100, (days / 364) * 100)}%`;
+        els.barHours.style.width = `${(hours / 24) * 100}%`;
+        els.barMinutes.style.width = `${(minutes / 60) * 100}%`;
+        els.barSeconds.style.width = `${(seconds / 60) * 100}%`;
+
+        els.statWeeks.textContent = (diffMs / (86400000 * 7)).toFixed(1);
+        els.statHours.textContent = Math.floor(diffMs / 3600000).toLocaleString();
+        els.statWeekends.textContent = Math.floor(days / 7);
+        els.statTarget.textContent = formatShowtimeDisplay(state.showtime, state.timezone);
+
+        const elapsedMs = Math.max(0, Math.min(TOTAL_SAGA_MS, nowMs - DOOMSDAY_UTC_MS));
+        const pct = (elapsedMs / TOTAL_SAGA_MS) * 100;
+        const daysPassed = Math.floor(elapsedMs / 86400000);
+        const daysRemainingBridge = Math.max(0, 364 - daysPassed);
+
+        els.progressPct.textContent = `${pct.toFixed(2)}%`;
+        els.sagaProgressFill.style.width = `${Math.max(1.2, pct)}%`;
+        els.progressDaysDetail.textContent = `${daysPassed} Days Elapsed • ${daysRemainingBridge} Remaining`;
+      }
+
+      /* ----------------------------------------------------------------------
+         EVENTS & INIT
+         ---------------------------------------------------------------------- */
+      function bindEvents() {
+        els.themeBtns.forEach((btn) => {
+          btn.addEventListener("click", () => applyTheme(btn.getAttribute("data-theme-btn")));
+        });
+
+        els.tzSelect.addEventListener("change", (e) => {
+          state.timezone = e.target.value;
+          saveState();
+          tickCountdown();
+        });
+
+        els.openShowtimeBtn.addEventListener("click", () => {
+          els.modalTzLabel.textContent = state.timezone;
+          els.customTimeInput.value = state.showtime;
+          els.showtimeModal.classList.remove("hidden");
+          els.showtimeModal.classList.add("flex");
+        });
+
+        const closeModal = () => {
+          els.showtimeModal.classList.add("hidden");
+          els.showtimeModal.classList.remove("flex");
+        };
+
+        els.closeShowtimeBtn.addEventListener("click", closeModal);
+        els.showtimeModal.addEventListener("click", (e) => {
+          if (e.target === els.showtimeModal) closeModal();
+        });
+
+        els.presetBtns.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            els.customTimeInput.value = btn.getAttribute("data-preset-time");
+          });
+        });
+
+        els.saveShowtimeBtn.addEventListener("click", () => {
+          if (els.customTimeInput.value) {
+            state.showtime = els.customTimeInput.value;
+            saveState();
+            tickCountdown();
+          }
+          closeModal();
+        });
+
+        els.resetShowtimeBtn.addEventListener("click", () => {
+          state.showtime = "00:00";
+          els.customTimeInput.value = "00:00";
+          saveState();
+          tickCountdown();
+          closeModal();
+        });
+
+        els.toggleAnimBtn.addEventListener("click", () => {
+          state.animationsEnabled = !state.animationsEnabled;
+          applyAnimationToggle();
+        });
+
+        els.enterPosterBtn.addEventListener("click", () => {
+          state.posterMode = true;
+          els.body.classList.add("poster-mode");
+        });
+
+        els.exitPosterBtn.addEventListener("click", () => {
+          state.posterMode = false;
+          els.body.classList.remove("poster-mode");
+        });
+
+        window.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            closeModal();
+            if (state.posterMode) {
+              state.posterMode = false;
+              els.body.classList.remove("poster-mode");
+            }
+          }
+        });
+      }
+
+      window.onload = function () {
+        loadState();
+        buildComicBackground();
+        buildRosterStrip();
+        els.tzSelect.value = state.timezone;
+        applyTheme(state.theme);
+        applyAnimationToggle();
+        bindEvents();
+        renderMilestones(Date.now());
+        tickCountdown();
+        setInterval(tickCountdown, 1000);
+        startFlipbookShimmer();
+      };
+    })();
+  </script>
+</body>
+</html>
